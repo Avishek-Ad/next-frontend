@@ -3,6 +3,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/authProvider";
 import { ThemeProvider } from "@/components/themeProvider";
 import BaseLayout from "@/components/layout/BaseLayout";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Suspense fallback={<div>loading...</div>}>
         <ThemeProvider attribute="class" defaultTheme="system">
           <AuthProvider>
             <BaseLayout className="flex min-h-[calc(100vh_-_theme(spacing.16))] flex-1 flex-col bg-muted/40">
@@ -32,6 +34,7 @@ export default function RootLayout({ children }) {
             </BaseLayout>
             </AuthProvider>
         </ThemeProvider>
+        </Suspense>
       </body>
     </html>
   );
